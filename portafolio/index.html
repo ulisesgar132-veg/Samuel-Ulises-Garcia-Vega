@@ -220,13 +220,10 @@
             right: 5rem; 
             font-size: 3.6rem; 
         }
-        
-        /* TRUCO MAESTRO DE ALINEACIÓN: Levanta el texto específicamente en esta lámina */
         #mineral .text-side p { 
             width: 85%; 
             transform: translateY(-4rem); 
         }
-        
         #mineral.hide-text .text-side { 
             opacity: 0; 
             pointer-events: none; 
@@ -309,6 +306,17 @@
             align-items: center;
             gap: 1rem;
             font-weight: 500;
+        }
+
+        /* Enlaces interactivos en Perfil */
+        .resume-contact-link {
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .resume-contact-link:hover {
+            color: var(--green);
+            transform: translateX(4px);
         }
 
         .resume-bottom {
@@ -478,6 +486,18 @@
             font-weight: 400;
         }
 
+        /* Enlaces interactivos en Tarjeta */
+        .card-link {
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .card-link:hover {
+            color: var(--green);
+            transform: translateX(6px);
+        }
+
         .card-icon {
             stroke: var(--green);
             width: 1.8rem;
@@ -553,10 +573,28 @@
             font-weight: 600;
             font-size: 1.35rem; 
             border-radius: 0.25rem;
-            transition: background 0.3s;
+            transition: all 0.3s;
+            position: relative;
         }
         
-        .layer-btn:hover, .layer-btn.active { background: #5c6841; }
+        .layer-btn:hover, .layer-btn.active { 
+            background: #5c6841; 
+        }
+
+        /* Animación de pulso expansivo para resaltar botones no activos */
+        @keyframes pulse-btn-hint {
+            0% { box-shadow: 0 0 0 0 rgba(116, 130, 81, 0.5); }
+            70% { box-shadow: 0 0 0 6px rgba(116, 130, 81, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(116, 130, 81, 0); }
+        }
+        
+        .layer-btn:not(.active) {
+            animation: pulse-btn-hint 2.5s infinite;
+        }
+
+        .layer-btn:not(.active):hover {
+            animation: none;
+        }
 
         .nav-container {
             position: absolute;
@@ -620,15 +658,15 @@
                         
                         <!-- CONTACTO -->
                         <div class="resume-contact">
-                            <div class="resume-contact-item">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <a href="mailto:ulises.gar132@gmail.com" class="resume-contact-item resume-contact-link" title="Enviar correo">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--green);">
                                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                                     <polyline points="22,6 12,13 2,6"></polyline>
                                 </svg>
                                 ulises.gar132@gmail.com
-                            </div>
+                            </a>
                             <div class="resume-contact-item">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--green);">
                                     <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
                                     <line x1="12" y1="18" x2="12.01" y2="18"></line>
                                 </svg>
@@ -953,13 +991,15 @@
                 <div class="card-name">SAMUEL ULISES<br>GARCÍA VEGA</div>
                 
                 <div class="card-info-block">
-                    <div class="card-item">
+                    <!-- Enlace interactivo a Correo -->
+                    <a href="mailto:ulises.gar132@gmail.com" class="card-item card-link" title="Enviar correo">
                         <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                             <polyline points="22,6 12,13 2,6"></polyline>
                         </svg>
                         ulises.gar132@gmail.com
-                    </div>
+                    </a>
+                    
                     <div class="card-item">
                         <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
@@ -967,14 +1007,16 @@
                         </svg>
                         4423745576
                     </div>
-                    <div class="card-item">
+
+                    <!-- Enlace interactivo a LinkedIn -->
+                    <a href="https://www.linkedin.com/in/samuel-ulises-garcía-vega-38574041a" target="_blank" class="card-item card-link" title="Visitar perfil de LinkedIn">
                         <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                             <rect x="2" y="9" width="4" height="12"></rect>
                             <circle cx="4" cy="4" r="2"></circle>
                         </svg>
-                        linkedin.com/in/samuel-garcia
-                    </div>
+                        linkedin.com/in/samuel-ulises
+                    </a>
                 </div>
             </div>
             <div class="footer-nav">
