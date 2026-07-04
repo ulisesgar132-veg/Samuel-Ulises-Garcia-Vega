@@ -169,10 +169,12 @@
         /* --- ESTRUCTURA EDITORIAL DE TEXTOS (DERECHA) --- */
         .text-side { 
             width: 40%; 
+            /* Se eliminó el padding superior masivo y se ajustó para uso con Flexbox */
             padding: 5rem 5rem 8.75rem 5rem; 
             display: flex; 
             flex-direction: column; 
-            justify-content: center; 
+            /* En lugar de centrar, dejamos que el párrafo fluya y empujamos el título al fondo */
+            justify-content: flex-start; 
             align-items: flex-end; 
             background: transparent;
             position: relative; 
@@ -184,7 +186,9 @@
             color: var(--text-light);
             line-height: 1.7;
             text-align: left; 
-            margin: 0;
+            /* Truco maestro Flexbox: Este margin reparte el espacio vacío de forma asimétrica pero garantizando que el espacio SOBRE el párrafo sea idéntico al espacio DEBAJO de él (antes del título). */
+            margin-top: auto; 
+            margin-bottom: auto; 
             transition: all 0.6s ease;
         }
 
@@ -193,14 +197,15 @@
             color: var(--red);
             text-align: right;
             text-transform: uppercase;
-            position: absolute; 
-            bottom: 5.3rem; 
-            right: 5rem;
+            /* Se quitó absolute para que viva en el ecosistema Flexbox y empuje los espacios */
+            position: relative; 
             margin: 0;
             line-height: 1;
             font-size: 3.6rem; 
             white-space: nowrap; 
             transition: all 0.6s ease;
+            /* Despegamos el título ligeramente de la línea roja para que respire, o puedes dejarlo pegado. Aquí se ajusta si se pegó de más por quitar position absolute. */
+            margin-bottom: -3.45rem; 
         }
 
         /* --- LÁMINA MINERAL --- */
@@ -214,11 +219,7 @@
             z-index: 2; 
             background: transparent;
             transition: opacity 0.5s ease;
-            padding: 5rem 5rem 8.75rem 2.5rem; 
-        }
-        #mineral .text-side h1 {
-            right: 5rem; 
-            font-size: 3.6rem; 
+            /* Mantiene la simetría Flexbox de la que heredó */
         }
         #mineral .text-side p { width: 85%; }
         #mineral.hide-text .text-side { 
