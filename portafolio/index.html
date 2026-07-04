@@ -245,11 +245,11 @@
             transform: translateY(-4.5rem); 
         }
 
-        /* SIMBOLOGÍA CREADA CON CÓDIGO (SIN RECUADRO) */
+        /* SIMBOLOGÍA CREADA CON CÓDIGO (SIN RECUADRO) - POSICIÓN ACTUALIZADA */
         .tesis-legend {
             position: absolute;
-            bottom: 12.5rem; 
-            left: 5rem; 
+            bottom: 15.5rem; /* Ajustado hacia arriba */
+            left: 12rem; /* Ajustado hacia la derecha */
             display: flex;
             flex-direction: column;
             gap: 0.8rem;
@@ -288,7 +288,7 @@
         /* --- MAPA GIGANTE Y LIBRE --- */
         .organic-img {
             position: absolute;
-            width: 180%; 
+            width: 110%; 
             height: auto;
             left: -25%; 
             z-index: 0;
@@ -907,7 +907,7 @@
             <div class="text-side">
                 <p id="tesis-text">Investigación enfocada en el estudio del aprovechamiento y gestión del agua pluvial para la vivienda en colonias populares de la ciudad de Querétaro. A través del análisis de la actual crisis hídrica del estado, en el cual se destaca la explotación y gestión de este recurso, exponiendo las dinámicas de desigualdad urbana junto con la carencia de infraestructura pluvial de la ciudad.</p>
                 
-                <!-- SIMBOLOGÍA CREADA POR CSS (SIN RECUADRO) -->
+                <!-- SIMBOLOGÍA CREADA POR CSS (SIN RECUADRO) - POSICIÓN ACTUALIZADA -->
                 <div class="tesis-legend" id="tesis-legend">
                     <div class="legend-title">Simbología</div>
                     <div class="legend-item"><div class="leg-box leg-red"></div>Áreas con riesgo de inundación</div>
@@ -921,7 +921,8 @@
             <div class="footer-nav">
                 <div class="layer-controls">
                     <button class="layer-btn active" id="btn-mapa">MAPA</button>
-                    <button class="layer-btn" id="btn-ciclo">CICLO</button>
+                    <!-- CAMBIO: BOTÓN CICLO HIDROLÓGICO -->
+                    <button class="layer-btn" id="btn-ciclo">Ciclo Hidrológico</button>
                 </div>
                 <div class="nav-container">
                     <a href="#portada" class="dot" title="Portada"></a>
