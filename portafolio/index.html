@@ -245,8 +245,8 @@
         /* SIMBOLOGÍA CREADA CON CÓDIGO (SIN RECUADRO) */
         .tesis-legend {
             position: absolute;
-            bottom: 12.5rem; 
-            left: 5rem; 
+            bottom: 15.5rem; /* Ajustado hacia arriba */
+            left: 12rem; /* Ajustado hacia la derecha */
             display: flex;
             flex-direction: column;
             gap: 0.8rem;
@@ -613,7 +613,7 @@
             border-radius: 0.25rem;
             transition: all 0.3s;
             position: relative;
-            text-transform: uppercase; /* ESTÁNDAR MAESTRO: Fuerza todas las fuentes de botones a Mayúscula */
+            text-transform: uppercase;
         }
         
         .layer-btn:hover, .layer-btn.active { 
@@ -678,19 +678,23 @@
 
     <div class="portfolio-container" id="scroll-container">
         
+        <!-- LÁMINA 1: PORTADA -->
         <section id="portada" class="cover-section">
             <div class="cover-name">Arq. Samuel Ulises García Vega</div>
             <div class="cover-line"></div>
             <div class="cover-title">PORTAFOLIO</div>
         </section>
 
+        <!-- LÁMINA 2: PERFIL PROFESIONAL Y EXPERIENCIA -->
         <section id="perfil">
             <div class="resume-container">
                 
                 <div class="resume-col-left">
                     <div class="resume-top">
+                        <!-- FOTO -->
                         <img src="../DSC08573.jpg" alt="Samuel Ulises García Vega" class="resume-photo">
                         
+                        <!-- CONTACTO -->
                         <div class="resume-contact">
                             <a href="mailto:ulises.gar132@gmail.com" class="resume-contact-item resume-contact-link" title="Enviar correo">
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--green);">
@@ -710,11 +714,13 @@
                     </div>
 
                     <div class="resume-bottom">
+                        <!-- PERFIL -->
                         <div class="resume-perfil">
                             <div class="resume-section-title">Perfil Profesional</div>
                             <p class="resume-text">Pasante de Arquitectura con experiencia en el desarrollo de proyectos ejecutivos mediante metodología BIM, enfocado en la documentación constructiva, coordinación técnica y seguimiento de proyectos arquitectónicos. He participado en procesos de diseño, modelado 3D, cuantificación y supervisión de obra, integrando herramientas digitales para optimizar la comunicación y ejecución de proyectos.</p>
                         </div>
 
+                        <!-- INTERESES Y SOFTWARE -->
                         <div class="resume-skills">
                             <div>
                                 <div class="resume-section-title">Intereses</div>
@@ -756,6 +762,7 @@
                     </div>
                 </div>
 
+                <!-- COLUMNA EXPERIENCIA CON ANIMACIÓN SCROLL -->
                 <div class="resume-col-right" id="resume-scroll-col">
                     <div class="resume-section-title" style="border-bottom-color: var(--red);">Experiencia Laboral</div>
 
@@ -809,11 +816,12 @@
                     <a href="#rhino" class="dot" title="Exploración Paramétrica"></a>
                     <a href="#carpinteria" class="dot" title="Diseño de Mobiliario"></a>
                     <a href="#mineral" class="dot" title="MINERAL"></a>
-                    <a href="#contacto" class="dot active" title="Contacto"></a>
+                    <a href="#contacto" class="dot" title="Contacto"></a>
                 </div>
             </div>
         </section>
 
+        <!-- LÁMINA 3: ÍNDICE -->
         <section id="indice">
             <div class="grid-index-container">
                 <a href="#bim" class="grid-column">
@@ -853,6 +861,7 @@
             </div>
         </section>
 
+        <!-- LÁMINA 4: CASA F.A -->
         <section id="bim">
             <div class="visual-side" id="bim-viewer-container"> 
                 <div class="custom-loader">
@@ -888,6 +897,7 @@
             </div>
         </section>
 
+        <!-- LÁMINA 5: TESIS (Texto y Simbología Creada en Código) -->
         <section id="tesis">
             <div class="visual-side" id="tesis-viewer-container"> 
                 <img src="IMG/MAPA.png" class="organic-img">
@@ -895,6 +905,7 @@
             <div class="text-side">
                 <p id="tesis-text">Investigación enfocada en el estudio del aprovechamiento y gestión del agua pluvial para la vivienda en colonias populares de la ciudad de Querétaro. A través del análisis de la actual crisis hídrica del estado, en el cual se destaca la explotación y gestión de este recurso, exponiendo las dinámicas de desigualdad urbana junto con la carencia de infraestructura pluvial de la ciudad.</p>
                 
+                <!-- SIMBOLOGÍA CREADA POR CSS (SIN RECUADRO) -->
                 <div class="tesis-legend" id="tesis-legend">
                     <div class="legend-title">Simbología</div>
                     <div class="legend-item"><div class="leg-box leg-red"></div>Áreas con riesgo de inundación</div>
@@ -924,6 +935,7 @@
             </div>
         </section>
 
+        <!-- LÁMINA 6: EXPLORACIÓN PARAMÉTRICA -->
         <section id="rhino">
             <div class="visual-side" id="rhino-viewer-container">
                 <div class="custom-loader">
@@ -958,6 +970,7 @@
             </div>
         </section>
 
+        <!-- LÁMINA 7: MOBILIARIO -->
         <section id="carpinteria">
             <div class="visual-side" id="carp-viewer-container">
                 <div class="custom-loader">
@@ -992,6 +1005,7 @@
             </div>
         </section>
 
+        <!-- LÁMINA 8: MINERAL -->
         <section id="mineral">
             <div class="visual-side" id="mineral-viewer-container">
                 <img src="IMG/PAN1.png" style="width: 100%; height: 100%; object-fit: contain; object-position: left center;">
@@ -1019,6 +1033,7 @@
             </div>
         </section>
 
+        <!-- LÁMINA 9: CONTACTO -->
         <section id="contacto" style="justify-content: center; align-items: center; background: #f4f7f6;">
             <div class="business-card">
                 <div class="card-name">SAMUEL ULISES<br>GARCÍA VEGA</div>
@@ -1175,7 +1190,7 @@
 
     btnCiclo.addEventListener('click', () => { 
         showContent('tesis-viewer-container', false, 'CICLO.png');
-        tesisText.innerHTML = "En la actualidad el ciclo hidrológico natural se ha visto interrumpido por la actividad humana, principalmente por la contaminación ambiental and la ocupación continua del suelo permeable en la ciudad. Esta investigación propone estrategias de infraestructura urbana y habitacional que sean sostenibles y adaptables con la finalidad de mitigar la crisis hídrica urbana.";
+        tesisText.innerHTML = "En la actualidad el ciclo hidrológico natural se ha visto interrumpido por la actividad humana, principalmente por la contaminación ambiental y la ocupación continua del suelo permeable en la ciudad. Esta investigación propone estrategias de infraestructura urbana y habitacional que sean sostenibles y adaptables con la finalidad de mitigar la crisis hídrica urbana.";
         btnCiclo.classList.add('active');
         btnMapa.classList.remove('active');
         
