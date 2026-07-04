@@ -172,7 +172,7 @@
             padding: 5rem 5rem 8.75rem 5rem; 
             display: flex; 
             flex-direction: column; 
-            justify-content: center; 
+            justify-content: flex-start; 
             align-items: flex-end; 
             background: transparent;
             position: relative; 
@@ -184,7 +184,8 @@
             color: var(--text-light);
             line-height: 1.7;
             text-align: left; 
-            margin: 0; 
+            margin-top: auto; 
+            margin-bottom: auto; 
             transition: all 0.6s ease;
         }
 
@@ -193,14 +194,13 @@
             color: var(--red);
             text-align: right;
             text-transform: uppercase;
-            position: absolute; /* Restaurado a absolute para anclaje perfecto */
-            bottom: 5.3rem; 
-            right: 5rem;
+            position: relative; 
             margin: 0;
             line-height: 1;
             font-size: 3.6rem; 
             white-space: nowrap; 
             transition: all 0.6s ease;
+            margin-bottom: -3.45rem; 
         }
 
         /* --- LÁMINA MINERAL --- */
@@ -221,10 +221,8 @@
             font-size: 3.6rem; 
         }
         
-        /* CORRECCIÓN DE AIRE SIMÉTRICO SOLO PARA MINERAL */
         #mineral .text-side p { 
             width: 85%; 
-            transform: translateY(-8rem); /* Eleva el texto para igualar el margen superior y el espacio antes del título */
         }
         
         #mineral.hide-text .text-side { 
@@ -242,7 +240,6 @@
             z-index: 2; 
         }
         
-        /* Levantamos un poco el texto de la tesis para dar espacio a la simbología */
         #tesis .text-side p { 
             width: 90%; 
             transform: translateY(-4.5rem); 
@@ -251,8 +248,8 @@
         /* SIMBOLOGÍA CREADA CON CÓDIGO (SIN RECUADRO) */
         .tesis-legend {
             position: absolute;
-            bottom: 12.5rem; /* Flotando arriba del título */
-            left: 5rem; /* Alineado a la izquierda con el texto */
+            bottom: 12.5rem; 
+            left: 5rem; 
             display: flex;
             flex-direction: column;
             gap: 0.8rem;
@@ -273,12 +270,11 @@
             display: flex;
             align-items: center;
             gap: 0.9rem;
-            font-size: 1.1rem; /* Más pequeño que el texto de 1.5rem */
+            font-size: 1.1rem; 
             color: var(--text-light);
             font-weight: 500;
         }
 
-        /* Figuras de la simbología */
         .leg-box { width: 1.4rem; height: 1.4rem; border-radius: 0.25rem; flex-shrink: 0; }
         .leg-red { background-color: rgba(184, 71, 71, 0.9); }
         .leg-gray { background-color: rgba(136, 136, 136, 0.9); }
