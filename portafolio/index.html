@@ -237,7 +237,6 @@
         }
         #tesis .text-side p { 
             width: 90%; 
-            /* Se eliminó column-count para mantener un texto continuo y limpio */
         }
 
         /* --- MAPA GIGANTE Y LIBRE --- */
@@ -481,7 +480,6 @@
 
         /* --- ANIMACIÓN LOADER 3 PUNTOS Y BARRA INVISIBLE --- */
         
-        /* Hack maestro: Teñir la barra por defecto de blanco para desaparecerla */
         model-viewer {
             --progress-bar-color: #ffffff;
             --progress-bar-height: 5px;
@@ -784,16 +782,16 @@
         <!-- LÁMINA 4: CASA F.A -->
         <section id="bim">
             <div class="visual-side" id="bim-viewer-container"> 
+                <div class="custom-loader">
+                    <div class="dot-loader"></div>
+                    <div class="dot-loader"></div>
+                    <div class="dot-loader"></div>
+                </div>
                 <model-viewer id="bim-viewer" src="IMG/INTEGRAL.glb" camera-controls auto-rotate shadow-intensity="1" environment-image="neutral" camera-orbit="45deg 60deg 90%" field-of-view="30deg" style="width: 95%; height: 95%;">
-                    <div slot="progress-bar" class="custom-loader">
-                        <div class="dot-loader"></div>
-                        <div class="dot-loader"></div>
-                        <div class="dot-loader"></div>
-                    </div>
                 </model-viewer>
             </div>
             <div class="text-side">
-                <p>Desarrollo de proyectos ejecutivos y documentación técnica integral. Gestión avanzada de modelos en Archicad, optimización de combinaciones de capas para la supervisión de obra y extracción de cuantificaciones precisas. La centralización de la información permite anticipar resoluciones constructivas en sitio y ofrecer presentaciones claras y eficientes mediante BIMx.</p>
+                <p>Casa F. A es un proyecto unifamiliar que jerarquiza el jardín como principal punto de reunión cotidiana y no como un espació social eventual, convirtiéndolo en el espació de transición más importante del proyecto. Casa F.A está desarrollado bajo la metodología de procesos BIM con la finalidad de lograr una documentación técnica integral. Se generó un proceso ejecutivo completo, el diseño arquitectónico, diseño estructural y diseño de instalaciones, permitiendo la recopilación de datos constructivos durante cada proceso para la creación de tablas que representen esta información.</p>
                 <h1>CASA F.A</h1>
             </div>
             <div class="footer-nav">
@@ -817,7 +815,7 @@
             </div>
         </section>
 
-        <!-- LÁMINA 5: TESIS (TEXTO FRAGMENTADO POR DEFECTO CON PRIMERA MITAD Y SIN COLUMNAS) -->
+        <!-- LÁMINA 5: TESIS -->
         <section id="tesis">
             <div class="visual-side" id="tesis-viewer-container"> 
                 <img src="IMG/MAPA.png" class="organic-img">
@@ -848,12 +846,12 @@
         <!-- LÁMINA 6: DISEÑO PARAMÉTRICO -->
         <section id="rhino">
             <div class="visual-side" id="rhino-viewer-container">
+                <div class="custom-loader">
+                    <div class="dot-loader"></div>
+                    <div class="dot-loader"></div>
+                    <div class="dot-loader"></div>
+                </div>
                 <model-viewer id="rhino-viewer" src="IMG/CUBIERTA.glb" camera-controls auto-rotate shadow-intensity="1" environment-image="neutral" camera-orbit="-50deg 80deg 90%" field-of-view="30deg" style="width: 95%; height: 95%;">
-                    <div slot="progress-bar" class="custom-loader">
-                        <div class="dot-loader"></div>
-                        <div class="dot-loader"></div>
-                        <div class="dot-loader"></div>
-                    </div>
                 </model-viewer>
             </div>
             <div class="text-side">
@@ -883,12 +881,12 @@
         <!-- LÁMINA 7: MOBILIARIO -->
         <section id="carpinteria">
             <div class="visual-side" id="carp-viewer-container">
+                <div class="custom-loader">
+                    <div class="dot-loader"></div>
+                    <div class="dot-loader"></div>
+                    <div class="dot-loader"></div>
+                </div>
                 <model-viewer id="carp-viewer" src="IMG/MOD3D.glb" camera-controls auto-rotate shadow-intensity="1" environment-image="neutral" camera-orbit="45deg 60deg 105%" field-of-view="30deg" style="width: 95%; height: 95%;">
-                    <div slot="progress-bar" class="custom-loader">
-                        <div class="dot-loader"></div>
-                        <div class="dot-loader"></div>
-                        <div class="dot-loader"></div>
-                    </div>
                 </model-viewer>
             </div>
             <div class="text-side">
@@ -1046,12 +1044,12 @@
         const container = document.getElementById(containerId);
         if (is3d) {
             container.innerHTML = `
+                <div class="custom-loader">
+                    <div class="dot-loader"></div>
+                    <div class="dot-loader"></div>
+                    <div class="dot-loader"></div>
+                </div>
                 <model-viewer src="IMG/${src}" camera-controls auto-rotate shadow-intensity="1" camera-orbit="${orbit}" field-of-view="30deg" style="width: 95%; height: 95%;">
-                    <div slot="progress-bar" class="custom-loader">
-                        <div class="dot-loader"></div>
-                        <div class="dot-loader"></div>
-                        <div class="dot-loader"></div>
-                    </div>
                 </model-viewer>`;
             
             const newMv = container.querySelector('model-viewer');
